@@ -1,23 +1,24 @@
-// app/components/sections/Footer.tsx
-
+// components/sections/FooterSection.tsx
 import Link from "next/link";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t py-6 text-center text-sm text-muted-foreground space-y-2">
-      <p>© {currentYear} Sanjay Builds. All Rights Reserved.</p>
-      <div className="space-x-4">
-        <Link href="/privacy-policy" className="hover:underline">
-          Privacy Policy
-        </Link>
-        <Link href="/terms" className="hover:underline">
-          Terms & Conditions
-        </Link>
-        <Link href="/refund-policy" className="hover:underline">
-          Refund Policy
-        </Link>
+    <footer className="border-t border-border">
+      <div className="mx-auto flex max-w-5xl flex-col gap-3 px-4 py-6 text-sm text-faint sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <p>© {currentYear} Sanjay Builds</p>
+        <nav className="flex gap-4" aria-label="Legal">
+          <Link href="/privacy-policy" className="hover:text-foreground">
+            Privacy
+          </Link>
+          <Link href="/terms" className="hover:text-foreground">
+            Terms
+          </Link>
+          <Link href="/refund-policy" className="hover:text-foreground">
+            Refunds
+          </Link>
+        </nav>
       </div>
     </footer>
   );

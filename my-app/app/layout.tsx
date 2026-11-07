@@ -1,73 +1,70 @@
 // app/layout.tsx
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Inter, JetBrains_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { cn } from "@/lib/utils";
-import { ThemeProvider } from "@/components/theme-provider"
-import { Analytics } from '@vercel/analytics/next';
-import Script from "next/script";
 
-
-
-const fontSans = Inter({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-sans",
+  variable: "--font-inter",
 });
 
-// app/layout.tsx
+const jetbrains = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains",
+});
+
+const title = "Sanjay Kumar S · AI Agent Engineer";
+const description =
+  "AI Agent Engineer building agents that take real actions: browser-testing agents, voice agents that book appointments, and streaming detection systems. Final-year CSE at VIT Chennai.";
 
 export const metadata: Metadata = {
-  title: "Sanjay — Voice AI Engineer & AI Agent Builder",
-  description: "I build real-time Voice AI pipelines and AI agents for startups — STT → LLM → TTS using LiveKit, Pipecat, Groq, and Cartesia. Full-stack, production-ready, shipped fast.",
+  metadataBase: new URL("https://www.sanjaybuilds.com"),
+  title,
+  description,
   keywords: [
-    "Sanjay Kumar",
-    "Voice AI Engineer",
-    "AI Agent Builder",
-    "Voice AI Pipeline",
-    "Real-time Voice AI",
-    "LiveKit",
+    "Sanjay Kumar S",
+    "Sanjay Builds",
+    "AI Agent Engineer",
+    "AI Engineer",
+    "Voice AI",
+    "LLM agents",
+    "MCP",
     "Pipecat",
-    "LangChain",
-    "Groq",
-    "Cartesia TTS",
-    "Whisper STT",
-    "STT LLM TTS Pipeline",
-    "AI Agent Development",
-    "LLM Integration",
+    "LiveKit",
     "FastAPI",
     "Next.js",
-    "Docker",
-    "Full Stack AI Developer",
-    "AI Product Engineer",
-    "YC Startup Engineer",
-    "Voice Bot Developer",
-    "Conversational AI",
-    "AI for Startups",
-    "Sanjay Builds",
-    "For Hire",
-    "Freelance AI Engineer",
-    "Personal Portfolio",
-    "AI Systems",
-    "Python AI Backend",
-    "WebSocket Voice Streaming",
+    "TypeScript",
+    "Python",
+    "VIT Chennai",
   ],
   openGraph: {
-    title: "Sanjay — Voice AI Engineer & AI Agent Builder",
-    description: "I build real-time Voice AI pipelines and AI agents for startups — using LiveKit, Pipecat, Groq, Cartesia, Next.js, FastAPI, and Docker.",
+    title,
+    description,
     url: "https://www.sanjaybuilds.com",
-    images: [
-      {
-        url: "https://www.sanjaybuilds.com/favicon_io/android-chrome-512x512.png",
-        alt: "Sanjay Builds",
-      },
-    ],
+    siteName: "Sanjay Builds",
+    images: [{ url: "/favicon_io/android-chrome-512x512.png", alt: "Sanjay Builds" }],
   },
   twitter: {
     card: "summary",
-    title: "Sanjay — Voice AI Engineer & AI Agent Builder",
-    description: "Real-time voice AI pipelines, AI agents, and full-stack AI products for startups. LiveKit · Pipecat · Groq · Cartesia · Next.js · FastAPI.",
-    images: ["https://www.sanjaybuilds.com/favicon_io/android-chrome-512x512.png"],
+    title,
+    description,
+    images: ["/favicon_io/android-chrome-512x512.png"],
   },
+  icons: {
+    icon: [
+      { url: "/favicon_io/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon_io/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+    ],
+    apple: "/favicon_io/apple-touch-icon.png",
+  },
+  manifest: "/favicon_io/site.webmanifest",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#121317",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({
@@ -76,32 +73,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <link rel="apple-touch-icon" sizes="180x180" href="/favicon_io/apple-touch-icon.png" />
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon_io/favicon-32x32.png" />
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon_io/favicon-16x16.png" />
-        <link rel="manifest" href="/favicon_io/site.webmanifest" />
-        <link rel="icon" href="/favicon_io/favicon.ico" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <Script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js" strategy="beforeInteractive" />
-        <Script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js" strategy="beforeInteractive" />
-      </head>
+    <html lang="en" className="dark">
       <body
         className={cn(
           "min-h-screen bg-background font-sans antialiased",
-          fontSans.variable
+          inter.variable,
+          jetbrains.variable
         )}
       >
-         <ThemeProvider
-            attribute="class"
-            defaultTheme="system"
-            enableSystem
-            disableTransitionOnChange
-          >
-            {children}
-            <Analytics />
-          </ThemeProvider>
+        {children}
+        <Analytics />
       </body>
     </html>
   );

@@ -1,153 +1,99 @@
-// app/components/sections/HeroSection.tsx
-"use client";
-
-import { useEffect, useRef } from "react";
-import { motion } from "framer-motion";
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { TextGenerateEffect } from "@/components/ui/text-generate-effect";
-
-const tagline =
-  "Hi, I'm Sanjay — Voice AI & AI Agent Engineer for startups.";
-
-declare global {
-  interface Window {
-    VANTA: any;
-  }
-}
+// components/sections/HeroSection.tsx
+import { ArrowRight, Mail, MapPin } from "lucide-react";
+import { socialIcons } from "@/components/icons";
+import { highlights, profile, socials } from "@/lib/data";
 
 export function HeroSection() {
-  const vantaRef = useRef(null);
-  const vantaEffect = useRef<any>(null);
-
-  useEffect(() => {
-    if (typeof window !== "undefined" && window.VANTA && !vantaEffect.current) {
-      vantaEffect.current = window.VANTA.NET({
-        el: vantaRef.current,
-        mouseControls: true,
-        touchControls: true,
-        gyroControls: false,
-        minHeight: 200.0,
-        minWidth: 200.0,
-        scale: 1.0,
-        scaleMobile: 1.0,
-        color: 0x3d8ff,
-        backgroundColor: 0x0,
-        points: 5.0,
-        maxDistance: 21.0,
-        spacing: 20.0,
-      });
-    }
-    return () => {
-      if (vantaEffect.current?.destroy) vantaEffect.current.destroy();
-    };
-  }, []);
-
   return (
-    <section
-      ref={vantaRef}
-      className="relative h-screen w-full overflow-hidden flex items-center justify-center px-4"
-    >
-      <div className="relative z-10 w-full max-w-screen-md mx-auto p-4 text-center">
+    <section id="top" className="relative overflow-hidden">
+      <div className="bg-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div className="glow pointer-events-none absolute inset-0" aria-hidden="true" />
 
-        {/* Social proof badges */}
-        <motion.div
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="flex flex-wrap gap-2 justify-center mb-6"
-        >
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-orange-500/20 border border-orange-400/50 text-orange-300">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-            YC S25 — Freya Voice
-          </span>
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-blue-500/20 border border-blue-400/50 text-blue-300">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-            YC S23 — VectorShift
-          </span>
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300">
-            🇺🇸 US — Gensail
-          </span>
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-purple-500/20 border border-purple-400/50 text-purple-300">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            Entrepreneurs First — Shortlisted
-          </span>
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-white/10 border border-white/25 text-white/80">
-            🇬🇧 UK Fintech — Pebble
-          </span>
-        </motion.div>
-
-        {/* Headline */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeInOut" }}
-          className="mb-4"
-        >
-          <h1 className="text-3xl md:text-6xl font-light text-white break-words text-balance leading-tight">
-            Voice AI Engineer & AI Agent Builder.
-          </h1>
-        </motion.div>
-
-        {/* Tagline */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.5 }}
-        >
-          <TextGenerateEffect
-            words={tagline}
-            className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white break-words text-balance"
-          />
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.2, ease: "easeInOut" }}
-        >
-          {/* Description */}
-          <p className="max-w-2xl mx-auto text-base text-neutral-200 mt-4 break-words leading-relaxed">
-            I build real-time voice AI pipelines (STT → LLM → TTS) and AI agents at production quality —{" "}
-            <span className="text-white font-semibold">133ms latency</span>, shipped in days. Trusted by{" "}
-            <span className="text-white font-semibold">YC-backed startups</span> (US & UK) and shortlisted for{" "}
-            <span className="text-white font-semibold">Entrepreneurs First Bangalore Fall 2026</span>.
+      <div className="relative mx-auto max-w-5xl px-4 pb-20 pt-20 sm:px-6 sm:pt-28">
+        <div>
+          <p className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/80 px-3 py-1 text-xs text-muted-foreground">
+            <span className="relative flex size-2">
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-brand opacity-60 motion-reduce:animate-none" />
+              <span className="relative inline-flex size-2 rounded-full bg-brand" />
+            </span>
+            Currently AI Agent Developer at{" "}
+            <a
+              href="https://testautomate.ai"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-foreground underline-offset-4 hover:underline"
+            >
+              TestAutomate
+            </a>
           </p>
+        </div>
 
-          {/* Stack badges */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.8 }}
-            className="flex flex-wrap gap-2 mt-6 justify-center"
-          >
-            {["LiveKit", "Pipecat", "LangChain", "Groq", "Cartesia", "Next.js", "FastAPI", "Docker"].map((tech) => (
-              <span
-                key={tech}
-                className="text-sm font-medium px-3 py-1 rounded-full border border-white/30 text-white bg-white/10 backdrop-blur-sm hover:border-white/60 hover:bg-white/20 transition-all duration-200"
-              >
-                {tech}
-              </span>
-            ))}
-          </motion.div>
+        <div>
+          <h1 className="mt-6 text-4xl font-semibold tracking-tight text-foreground sm:text-6xl">
+            {profile.name}
+          </h1>
+          <p className="mt-3 font-mono text-lg text-brand sm:text-xl">{profile.role}</p>
+        </div>
 
-          {/* CTA buttons */}
-          <div className="flex flex-wrap gap-4 mt-8 justify-center">
-            <Link href="#clients">
-              <Button size="lg">See Client Work</Button>
-            </Link>
-            <Link href="#services">
-              <Button size="lg" variant="secondary">
-                What I Build
-              </Button>
-            </Link>
-            <Link href="#contact">
-              <Button size="lg" variant="secondary">
-                Let’s Talk
-              </Button>
-            </Link>
+        <div>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+            {profile.summary}
+          </p>
+          <p className="mt-4 inline-flex items-center gap-1.5 text-sm text-faint">
+            <MapPin className="size-4" aria-hidden="true" /> {profile.location}
+          </p>
+        </div>
+
+        <div>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href="#projects"
+              className="inline-flex items-center gap-2 rounded-lg bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-opacity hover:opacity-90"
+            >
+              See my work <ArrowRight className="size-4" aria-hidden="true" />
+            </a>
+            <a
+              href={`mailto:${profile.email}`}
+              className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-foreground/30"
+            >
+              <Mail className="size-4" aria-hidden="true" /> {profile.email}
+            </a>
           </div>
-        </motion.div>
+
+          <ul className="mt-8 flex items-center gap-2" aria-label="Profiles">
+            {socials.map((s) => {
+              const Icon = socialIcons[s.key];
+              return (
+                <li key={s.key}>
+                  <a
+                    href={s.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={s.name}
+                    title={s.name}
+                    className="flex size-10 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-brand/50 hover:text-brand"
+                  >
+                    <Icon className="size-[18px]" />
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+
+        <div>
+          <dl className="mt-14 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-3">
+            {highlights.map((h) => (
+              <div key={h.label} className="bg-surface px-5 py-4">
+                <dt className="sr-only">{h.label}</dt>
+                <dd>
+                  <span className="font-mono text-2xl font-semibold text-foreground">{h.value}</span>
+                  <span className="mt-1 block text-sm text-muted-foreground">{h.label}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
     </section>
   );

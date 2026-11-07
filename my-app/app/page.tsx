@@ -1,24 +1,28 @@
 // app/page.tsx
-
-import { AboutSection } from "../components/sections/AboutSection";
-import { Footer } from "../components/sections/FooterSection";
-import { HeroSection } from "../components/sections/HeroSection";
-import { ContactSection } from "../components/sections/ContactSection";
-import { ServicesSection } from "@/components/sections/ServicesSection";
-import { PackagesSection } from "@/components/sections/PackageSection";
-import { ClientsSection } from "@/components/sections/ClientsSection";
-
+import { NavBar } from "@/components/sections/NavBar";
+import { HeroSection } from "@/components/sections/HeroSection";
+import { ExperienceSection } from "@/components/sections/ExperienceSection";
+import { StartupWorkSection } from "@/components/sections/StartupWorkSection";
+import { ProjectsSection } from "@/components/sections/ProjectsSection";
+import { SkillsSection } from "@/components/sections/SkillsSection";
+import { ProfilesSection } from "@/components/sections/ProfilesSection";
+import { ContactSection } from "@/components/sections/ContactSection";
+import { Footer } from "@/components/sections/FooterSection";
 
 export default function Home() {
   return (
-    <main className="flex flex-col items-center">
-      <HeroSection />
-      <ClientsSection />
-      <AboutSection />
-      <ServicesSection />
-      <PackagesSection />
-      <ContactSection />
+    <>
+      <NavBar />
+      <main>
+        <HeroSection />
+        <ExperienceSection />
+        <StartupWorkSection />
+        <ProjectsSection />
+        <SkillsSection />
+        <ProfilesSection />
+        <ContactSection />
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }
