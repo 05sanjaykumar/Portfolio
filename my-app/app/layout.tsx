@@ -44,13 +44,22 @@ export const metadata: Metadata = {
     description,
     url: "https://www.sanjaybuilds.com",
     siteName: "Sanjay Builds",
-    images: [{ url: "/favicon_io/android-chrome-512x512.png", alt: "Sanjay Builds" }],
+    type: "website",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: "Sanjay Builds logo",
+      },
+    ],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title,
     description,
-    images: ["/favicon_io/android-chrome-512x512.png"],
+    images: ["/og-image.png"],
   },
   icons: {
     icon: [
