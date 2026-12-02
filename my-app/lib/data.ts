@@ -3,12 +3,12 @@
 
 export const profile = {
   name: "Sanjay Kumar S",
-  role: "AI Agent Engineer",
+  role: "AI Agent Developer",
   location: "Chennai, India",
   email: "contact@sanjaybuilds.com",
   calendly: "https://calendly.com/0508sanjaykumar/30min",
   summary:
-    "I build AI agents that take real actions in real systems: browser-testing agents, voice agents that book appointments, and streaming detection systems. Final-year CSE at VIT Chennai.",
+    "I build AI agents that take real actions in real systems: browser-testing agents, voice agents that book appointments over live phone calls, and hybrid local/cloud LLM pipelines.",
 };
 
 export type SocialKey = "github" | "linkedin" | "leetcode" | "x";
@@ -88,7 +88,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     title: "MediConnect AI",
-    label: "Capstone",
+    label: "Voice AI · Full-stack",
     period: "Aug – Oct 2026",
     description:
       "A voice agent that finds doctors, reads out real free times and books appointments, by browser microphone or by phone call. Voice and web bookings run through the same service layer, and a doctor's live status change updates every open dashboard.",
@@ -100,21 +100,6 @@ export const projects: Project[] = [
     ],
     stack: ["Pipecat", "Groq", "NVIDIA ASR", "Kokoro TTS", "FastAPI", "Supabase", "Next.js"],
     repo: "https://github.com/05sanjaykumar/MediConnect-AI",
-  },
-  {
-    title: "FraudSim",
-    label: "Research · team of 2",
-    period: "Aug 2026 – Present",
-    description:
-      "Streaming fraud-ring detection on transaction graphs. An incremental engine re-checks only the part of the graph each micro-batch touches, and hub-aware weighting recovers rings hiding behind busy shared devices. Live dashboard explains every alert.",
-    metrics: [
-      "36 ms per batch at 100k users",
-      "vs 22.5 s full recompute",
-      "Ring F1 0.73 vs 0.21 baseline",
-      "Synthetic data, p < 0.001",
-    ],
-    stack: ["Python", "Neo4j", "Redis Streams", "React", "Docker"],
-    repo: "https://github.com/05sanjaykumar/NO-SQL-Project",
   },
   {
     title: "Skyler Inbox",
@@ -154,22 +139,15 @@ export const startupWork = [
     repo: "https://github.com/05sanjaykumar/Pebble-Test",
     live: "https://pebble-test.vercel.app",
   },
-  {
-    company: "Gensail",
-    about: "US startup",
-    title: "Real-time voice agent",
-    period: "May 2026",
-    duration: "5 days",
-    description:
-      "A real-time voice agent deployed on the company's own server so their team could use it. Streams audio over WebSockets through a full speech pipeline, with voice activity detection for natural turn-taking and interruptions.",
-    highlights: ["Deployed on the company's server", "Real-time STT → LLM → TTS", "Interruption handling"],
-    stack: ["Pipecat", "Silero VAD", "NVIDIA Nemotron STT", "Groq Llama 3.1", "Kokoro TTS", "FastAPI", "Next.js"],
-    repo: "https://github.com/05sanjaykumar/Gensail-Voice-AI",
-    live: undefined as string | undefined,
-  },
 ];
 
 export const takeHomes = [
+  {
+    title: "Gensail",
+    context: "Take-home · US startup · 5 days",
+    description: "Real-time Pipecat voice agent (Silero VAD, NVIDIA Nemotron STT, Groq Llama 3.1, Kokoro TTS) streaming over FastAPI WebSockets.",
+    repo: "https://github.com/05sanjaykumar/Gensail-Voice-AI",
+  },
   {
     title: "Freya",
     context: "Take-home · YC company",
