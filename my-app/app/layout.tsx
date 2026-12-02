@@ -15,9 +15,9 @@ const jetbrains = JetBrains_Mono({
   variable: "--font-jetbrains",
 });
 
-const title = "Sanjay Kumar S · AI Agent Engineer";
+const title = "Sanjay Kumar S · AI Agent Developer";
 const description =
-  "AI Agent Engineer building agents that take real actions: browser-testing agents, voice agents that book appointments, and streaming detection systems. Final-year CSE at VIT Chennai.";
+  "AI Agent Developer building agents that take real actions: browser-testing agents, voice agents that book appointments over live phone calls, and hybrid local/cloud LLM pipelines.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.sanjaybuilds.com"),
@@ -37,7 +37,6 @@ export const metadata: Metadata = {
     "Next.js",
     "TypeScript",
     "Python",
-    "VIT Chennai",
   ],
   openGraph: {
     title,
