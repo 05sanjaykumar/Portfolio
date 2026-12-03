@@ -55,7 +55,7 @@ export const experience = [
     company: "TestAutomate",
     companyUrl: "https://testautomate.ai",
     role: "AI Agent Developer",
-    type: "Part-time · Remote",
+    type: "Full-time · Remote",
     period: "Jul 2026 – Present",
     // Founder-approved wording. Do not add product internals here without approval.
     points: [
