@@ -1,55 +1,59 @@
-// components/sections/NavBar.tsx
-import Link from "next/link";
-import { GitHubIcon } from "@/components/icons";
-import { socials } from "@/lib/data";
+"use client";
+
+import { useState } from "react";
+import { useTheme } from "next-themes";
+import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 
 const links = [
-  { href: "#experience", label: "Experience" },
-  { href: "#startups", label: "Startup work" },
-  { href: "#projects", label: "Projects" },
-  { href: "#skills", label: "Skills" },
-  { href: "#profiles", label: "Profiles" },
+  ["#experience", "Experience"],
+  ["#startups", "Case studies"],
+  ["#projects", "Projects"],
+  ["#skills", "Stack"],
 ];
 
 export function NavBar() {
-  const github = socials.find((s) => s.key === "github")!;
+  const [open, setOpen] = useState(false);
+  const { resolvedTheme, setTheme } = useTheme();
+
   return (
-    <header className="sticky top-0 z-50 border-b border-border/60 bg-background/75 backdrop-blur-md">
-      <nav className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4 sm:px-6">
-        <Link
-          href="#top"
-          className="font-mono text-sm font-semibold tracking-tight text-foreground"
-          aria-label="Back to top"
-        >
-          sanjay<span className="text-brand">.builds</span>
-        </Link>
-        <div className="flex items-center gap-1 sm:gap-2">
-          <ul className="hidden items-center gap-1 md:flex">
-            {links.map((l) => (
-              <li key={l.href}>
-                <a
-                  href={l.href}
-                  className="rounded-md px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
-                >
-                  {l.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <a
-            href={github.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-            className="rounded-md p-2 text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <GitHubIcon className="size-4" />
-          </a>
-          <a
-            href="#contact"
-            className="rounded-md bg-foreground px-3 py-1.5 text-sm font-medium text-background transition-opacity hover:opacity-90"
-          >
-            Contact
+    <header
+      className="site-header"
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && open) {
+          setOpen(false);
+          document.getElementById("menu-toggle")?.focus();
+        }
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
+    >
+      <a href="#top" className="skip-link">Skip to content</a>
+      <nav className="wrap nav-bar" aria-label="Main">
+        <a href="#top" className="wordmark" onClick={() => setOpen(false)}>
+          <svg width="38" height="34" viewBox="38 49 116 94" fill="currentColor" aria-hidden="true">
+            <path d="M117 53H66a22 22 0 0 0 0 44h19a7.5 7.5 0 1 1 0 15H49l-9 15h49l17-30a22 22 0 0 0-21-15H66a7.5 7.5 0 0 1 0-15h43Z" />
+            <path d="M115 67h15a20 20 0 0 1 14 34 22 22 0 0 1-14 39H86l8-15h36a8 8 0 0 0 0-16h-26l8-14h18a7 7 0 0 0 0-14h-23Z" />
+          </svg>
+          Sanjay Builds
+        </a>
+        <button id="menu-toggle" className="icon-button" aria-expanded={open} aria-label="Toggle menu"
+          aria-controls="nav-links" onClick={() => setOpen(!open)}>
+          {open ? <X /> : <Menu />}
+        </button>
+        <ul id="nav-links" data-open={open}>
+          {links.map(([href, label]) => (
+            <li key={href}><a href={href} onClick={() => setOpen(false)}>{label}</a></li>
+          ))}
+        </ul>
+        <div className="nav-actions">
+          <button className="icon-button theme-button" aria-label="Toggle light and dark mode"
+            onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}>
+            <Sun className="hidden dark:block" />
+            <Moon className="dark:hidden" />
+          </button>
+          <a href="#contact" className="button dark-button" onClick={() => setOpen(false)}>
+            Let’s talk <ArrowUpRight />
           </a>
         </div>
       </nav>

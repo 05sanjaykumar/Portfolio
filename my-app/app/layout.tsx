@@ -4,6 +4,8 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { cn } from "@/lib/utils";
+import { profile } from "@/lib/data";
+import { ThemeProvider } from "next-themes";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -15,9 +17,8 @@ const jetbrains = JetBrains_Mono({
   variable: "--font-jetbrains",
 });
 
-const title = "Sanjay Kumar S · AI Agent Developer";
-const description =
-  "AI Agent Developer building agents that take real actions: browser-testing agents, voice agents that book appointments over live phone calls, and hybrid local/cloud LLM pipelines.";
+const title = `${profile.name} · ${profile.role}`;
+const description = profile.summary;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.sanjaybuilds.com"),
@@ -27,6 +28,8 @@ export const metadata: Metadata = {
     "Sanjay Kumar S",
     "Sanjay Builds",
     "AI Agent Engineer",
+    "Full-stack Engineer",
+    "Backend Engineer",
     "AI Engineer",
     "Voice AI",
     "LLM agents",
@@ -71,8 +74,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#121317",
-  colorScheme: "dark",
+  colorScheme: "light dark",
 };
 
 export default function RootLayout({
@@ -81,7 +83,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" suppressHydrationWarning>
       <body
         className={cn(
           "min-h-screen bg-background font-sans antialiased",
@@ -89,7 +91,9 @@ export default function RootLayout({
           jetbrains.variable
         )}
       >
-        {children}
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
+          {children}
+        </ThemeProvider>
         <Analytics />
       </body>
     </html>
