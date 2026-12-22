@@ -5,7 +5,7 @@ export const profile = {
   email: "contact@sanjaybuilds.com",
   calendly: "https://calendly.com/0508sanjaykumar/30min",
   summary:
-    "Full-stack engineer building AI agents for software testing at TestAutomate. My voice AI work for Apisono covers LLM evaluation, response latency and bilingual calling.",
+    "I build AI agents for browser testing at TestAutomate, voice agents for real-time phone calls, and full-stack products like Skyler Inbox.",
 };
 
 export type SocialKey = "github" | "linkedin" | "leetcode" | "x";
@@ -28,10 +28,14 @@ export const experience = [
     type: "Full-time · Remote",
     period: "Jul 2026 – Present",
     current: true,
+    detail: { href: "https://testautomate.ai/product/example-report/", label: "Example test report" },
     // Keep to the founder-approved scope. Do not publish product internals.
     highlights: [
-      "Build AI features that help QA teams automate software tests.",
-      "Develop, debug and deploy features across the backend and web app.",
+      "Build AI agents that turn plain-English instructions into browser tests.",
+      "Added live progress updates and test reports with screenshots so QA teams can see where a run failed.",
+      "Integrated multiple LLM providers so teams can choose models and use their own API keys.",
+      "Built tools to track AI usage, calculate costs and set spending limits for test runs.",
+      "Added automated tests and end-to-end checks for the backend and web app in CI.",
     ],
   },
   {
@@ -41,11 +45,10 @@ export const experience = [
     role: "Full-stack & Voice AI Engineer",
     type: "Freelance · European startup · Vienna, Austria",
     period: "Dec 2026",
-    detail: "#apisono",
+    detail: { href: "#apisono", label: "Project details" },
     highlights: [
-      "Reduced LLM response latency for English and Hindi calls by testing multiple models and selecting the best balance of speed and answer quality.",
-      "Tuned background noise suppression and shortened the end-of-speech timeout from 600 ms to 400 ms.",
-      "Rolled out the selected model across customer accounts and the AI agent builder.",
+      "Compared LLMs for speed and answer quality, then rolled out a faster model for English and Hindi calls.",
+      "Tuned noise suppression and shortened the end-of-speech timeout from 600 ms to 400 ms.",
       "Built prepaid wallets, per-second billing, GST invoicing and automated lead follow-ups.",
     ],
   },
@@ -53,12 +56,24 @@ export const experience = [
     id: "hard-n-soft",
     company: "Hard n Soft Technologies",
     companyUrl: "https://hnsonline.com",
-    role: "Software Engineering Intern",
-    type: "Internship",
+    role: "AI Engineer Intern",
+    type: "Internship · Chennai, India",
     period: "May 2026 – Jul 2026",
     highlights: [
       "Built browser automation workflows and Chrome extension features for a software testing product.",
       "Integrated AI agents and added voice features to the testing workflow.",
+    ],
+  },
+  {
+    id: "sanjay-builds",
+    company: "Sanjay Builds",
+    companyUrl: "#projects",
+    role: "Independent Software Engineer",
+    type: "Product development · Remote",
+    period: "Jun 2025 – May 2026",
+    highlights: [
+      "Built and ran Skyler Inbox on my own, shipping the first version of the Gmail organizer in 42 days.",
+      "Prototyped voice agents for funding interviews and customer support. Built a LiveKit console to test prompts and review calls.",
     ],
   },
 ];
@@ -157,7 +172,11 @@ export const selectedWork: CaseStudy[] = [
     sections: [
       {
         heading: "One calendar for every channel",
-        body: "I gave the agent tools to search by department, check a doctor’s availability and reserve a slot. When a doctor marks themselves unavailable, the same change reaches callers and the web dashboard.",
+        body: "I built seven tools for the agent, including doctor search, availability checks and appointment booking. When a doctor marks themselves unavailable, the same change reaches callers and the web dashboard.",
+      },
+      {
+        heading: "Handling phone calls",
+        body: "I connected Twilio for inbound and outbound calls, matched callers by phone number and added voice activity detection so the agent could tell when someone had finished speaking.",
       },
       {
         heading: "Keeping the conversation moving",
@@ -175,18 +194,18 @@ export const selectedWork: CaseStudy[] = [
     label: "Solo SaaS",
     period: "Jul 2025 – Oct 2026",
     description:
-      "I shipped the first version of this Gmail organizer in 42 days. It sorts mail on the user’s device and drafts replies for each custom inbox.",
+      "I built and ran this Gmail organizer solo. It sorts messages on the device, finds related threads by meaning and drafts replies for each inbox.",
     stack: ["Next.js", "Express", "Prisma", "Transformers.js", "Supabase"],
     repo: "https://github.com/05sanjaykumar/Skyler-AI",
     video: "https://youtu.be/ATNYoNt6oBE",
     sections: [
       {
         heading: "Giving each inbox its own rules",
-        body: "I designed and shipped the first version in 42 days. Users can collect related threads in separate inboxes, search by meaning and specify how a reply should sound for each inbox.",
+        body: "I shipped the first version in 42 days and added subscription billing. Users can collect related threads in separate inboxes, search by meaning and specify how a reply should sound for each inbox.",
       },
       {
         heading: "Choosing where the model runs",
-        body: "I used Transformers.js for classification in the browser and cloud models for summaries and replies. A user can review a draft and transfer it directly to Gmail.",
+        body: "I ran classification on the user’s device with Transformers.js and used Groq and LangChain for summaries and suggested replies. A user can review a draft and transfer it directly to Gmail.",
       },
     ],
   },
@@ -240,29 +259,29 @@ export const projects = [
     title: "Gensail",
     category: "Voice AI",
     context: "US startup take-home",
-    description: "A Pipecat agent that streams speech over FastAPI WebSockets with Silero voice activity detection.",
+    description: "I built a real-time voice assistant in five days with Pipecat and FastAPI WebSockets, then deployed it on Modal and Vercel.",
     repo: "https://github.com/05sanjaykumar/Gensail-Voice-AI",
   },
   {
     title: "Freya",
     category: "Voice AI",
     context: "YC take-home",
-    description: "A LiveKit voice agent console for versioning prompts and reviewing session metrics.",
+    description: "A LiveKit console where developers can test voice agents, compare prompt versions and review call metrics.",
     repo: "https://github.com/05sanjaykumar/Freya-Voice-YC25",
   },
   {
     title: "VectorShift",
     category: "Tools",
     context: "YC S23 take-home",
-    description: "OAuth integrations for HubSpot, Airtable and Notion with a FastAPI backend.",
+    description: "I connected HubSpot to a FastAPI backend with OAuth 2.0 and built the sign-in flow in the web app.",
     repo: "https://github.com/05sanjaykumar/Vectorshift-YC-S23",
   },
 ];
 
 export const skills = [
   { group: "Voice & telephony", items: ["Pipecat", "LiveKit", "Twilio", "WebRTC", "WebSockets", "STT / TTS / VAD"] },
-  { group: "AI agents", items: ["LLM evaluation", "Latency profiling", "Tool calling", "LLM orchestration", "MCP", "Transformers.js", "LangChain"] },
-  { group: "Backend & data", items: ["FastAPI", "Node.js", "Express", "PostgreSQL", "Redis", "Neo4j", "Supabase"] },
-  { group: "Web & infrastructure", items: ["React", "Next.js", "Playwright", "Docker", "GitHub Actions", "AWS", "Vercel"] },
+  { group: "AI agents", items: ["LLM evaluation", "Latency profiling", "Tool calling", "LLM orchestration", "RAG", "Embeddings", "MCP", "Transformers.js", "LangChain"] },
+  { group: "Backend & data", items: ["FastAPI", "Node.js", "Express", "PostgreSQL", "pgvector", "Prisma", "Redis", "Neo4j", "Supabase"] },
+  { group: "Web & infrastructure", items: ["React", "Next.js", "Playwright", "Chrome extensions", "Docker", "GitHub Actions", "AWS", "Modal", "Vercel"] },
   { group: "Languages", items: ["Python", "TypeScript", "JavaScript", "Go", "Java", "C++"] },
 ];

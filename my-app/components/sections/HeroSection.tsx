@@ -11,9 +11,9 @@ export function HeroSection() {
         <h1 id="name">{profile.name}<span>.</span></h1>
         <p className="role">{profile.role}</p>
         <p className="intro">
-          I build AI agents for software testing at <a href="#testautomate">TestAutomate</a>.
-          For <a href="#apisono-role">Apisono</a>, I compared LLMs and tuned voice agents
-          for faster replies on English and Hindi calls.
+          At <a href="#testautomate">TestAutomate</a>, I build AI agents that test web apps
+          in a browser, from login to checkout. I also build voice agents
+          that <a href="#mediconnect">book appointments</a> by phone.
         </p>
         <div className="hero-actions">
           <a href="#experience" className="button blue-button">View experience <ArrowDown /></a>
