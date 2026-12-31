@@ -1,9 +1,9 @@
 import type { NextConfig } from "next";
 
-// spirecad.sanjaybuilds.com shows the static page in public/spirecad.
+// triplecad.sanjaybuilds.com shows the static page in public/triplecad.
 // Every other address keeps showing the portfolio.
-const spirecad = [
-  { type: "host" as const, value: "spirecad.sanjaybuilds.com" },
+const triplecad = [
+  { type: "host" as const, value: "triplecad.sanjaybuilds.com" },
 ];
 
 const nextConfig: NextConfig = {
@@ -11,11 +11,11 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return {
       beforeFiles: [
-        { source: "/", has: spirecad, destination: "/spirecad/index.html" },
+        { source: "/", has: triplecad, destination: "/triplecad/index.html" },
         {
           source: "/img/:path*",
-          has: spirecad,
-          destination: "/spirecad/img/:path*",
+          has: triplecad,
+          destination: "/triplecad/img/:path*",
         },
       ],
       afterFiles: [],
