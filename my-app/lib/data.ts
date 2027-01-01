@@ -99,7 +99,7 @@ export const selectedWork: CaseStudy[] = [
     label: "Client work",
     period: "Dec 2026",
     description:
-      "I built and deployed a voice AI app on Dograh for a European startup in Vienna, Austria. I reduced response latency, added lead tracking and prepaid billing, and wrote 50 backend tests.",
+      "I built and deployed a voice AI app on Dograh for a European startup in Vienna, Austria. I reduced response latency and added lead tracking and prepaid billing.",
     stack: ["Pipecat", "FastAPI", "Next.js", "Razorpay", "PostgreSQL", "Redis", "Docker", "Resend"],
     sections: [
       {
