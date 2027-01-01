@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { lifetime, login, session } from "./session";
 import { dashboard, page, signIn } from "./views";
+import { licences, change, receipt } from "./licences";
 
 const site = "triplecad.sanjaybuilds.com";
 const headers = {
@@ -37,12 +38,14 @@ export function loginPage(req: NextRequest) {
   return session(req.cookies.get(ctx.cookie)?.value) ? redirect("/admin") : response(page(signIn()));
 }
 
-export function adminPage(req: NextRequest) {
+export async function adminPage(req: NextRequest) {
   const ctx = context(req);
   if (!ctx) return response("Not found", 404);
   const user = session(req.cookies.get(ctx.cookie)?.value);
   if (!user) return redirect("/login");
-  return response(page(dashboard(user, req.nextUrl.searchParams), "Admin"));
+  const params = req.nextUrl.searchParams;
+  const live = params.get("tab") === "licences" ? await licences(req.cookies.get(ctx.cookie)!.value) : "";
+  return response(page(dashboard(user, params, live), "Admin"));
 }
 
 // Best-effort throttling per server instance. The actual credential is 256 random bits.
@@ -69,6 +72,17 @@ export async function submit(req: NextRequest) {
   if (raw.length > 2048) return response("Invalid form", 400);
   const data = new URLSearchParams(raw);
   const logout = data.get("action") === "logout";
+  if (data.has("action") && !logout) {
+    const token = req.cookies.get(ctx.cookie)?.value;
+    if (!token || !session(token)) return redirect("/login");
+    try {
+      const result = await change(token, data);
+      if (result.key) return response(page(receipt(result.key),"Licence"));
+      return new NextResponse(null, { status:303, headers:{...headers,Location:"/admin?tab=licences"} });
+    } catch {
+      return response(page(receipt(),"Licence"), 502);
+    }
+  }
   if (!logout && limited(req)) {
     return response(page(signIn("Too many attempts. Please wait one minute.")), 429);
   }

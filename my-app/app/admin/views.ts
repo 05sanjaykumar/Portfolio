@@ -24,7 +24,7 @@ export function signIn(error = "") {
   </main>`;
 }
 
-export function dashboard(user: { email: string; issued: number }, params: URLSearchParams) {
+export function dashboard(user: { email: string; issued: number }, params: URLSearchParams, live = "") {
   const index = finishes.indexOf(params.get("finish") || "");
   const selected = finishes[Math.max(0, index)];
   const dusk = params.get("light") === "evening";
@@ -35,10 +35,11 @@ export function dashboard(user: { email: string; issued: number }, params: URLSe
     timeZone: "Asia/Kolkata", hour: "numeric", minute: "2-digit" });
   const choice = (name: string, time: string, label: string) =>
     `<a href="/admin?finish=${encodeURIComponent(name)}&amp;light=${time}" ${name === selected && time === light ? 'aria-current="true"' : ""}>${label}</a>`;
-  const website = params.get("tab") === "website" || params.has("finish") || params.has("light");
+  const website = !live && (params.get("tab") === "website" || params.has("finish") || params.has("light"));
   return `<header>${brand}
     <nav aria-label="Administration">
-      <a href="/admin" ${website ? "" : 'aria-current="page"'}>Dashboard</a>
+      <a href="/admin" ${website || live ? "" : 'aria-current="page"'}>Dashboard</a>
+      <a href="/admin?tab=licences" ${live ? 'aria-current="page"' : ""}>Licences</a>
       <a href="/admin?tab=website" ${website ? 'aria-current="page"' : ""}>Website</a>
     </nav>
     <form method="post" action="/admin"><button name="action" value="logout">Sign out</button></form></header>
@@ -56,11 +57,11 @@ export function dashboard(user: { email: string; issued: number }, params: URLSe
             ${[["plan","Floor plans"],["program","Desktop app"],["ask","Design changes"],["features","Features"]].map(([id,title])=>`<a href="/#${id}">${title} <span>↗</span></a>`).join("")}
           </section>
         </aside>
-      </div>` : overview(params)}
+      </div>` : live || overview(params)}
       <section class="panel info account"><div><h2>Administrator</h2><p>${escape(user.email)} · Signed in until ${expires} IST</p></div>
           <details><summary>Reset password</summary><p>From a private terminal in the Portfolio project's my-app folder, run</p>
           <code>node scripts/rotate-admin.mjs ${escape(user.email)}</code>
-          <p>Save the generated password privately. Deploy only the updated app/admin/admin-key.json to activate it and invalidate previous sessions.</p></details></section>
+          <p>Save the generated password privately. Update the verification key and account hash in the licensing service and deploy the updated app/admin/admin-key.json together.</p></details></section>
     </main>`;
 }
 
@@ -160,6 +161,13 @@ tr:nth-child(3n) b{color:#72542c;background:#fff1dc}
 .account{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;overflow-wrap:anywhere}
 .account summary,.account p{margin:0}
 .account details[open]{width:100%;line-height:2}
+.licensing{display:grid;gap:18px;margin-top:20px;overflow-wrap:anywhere}
+.licensing form,.controls{display:flex;flex-wrap:wrap;align-items:end;gap:14px}
+.licensing label{margin:10px 0 0}
+.licensing input[type=number]{width:100px}
+.licensing button{font-size:14px;min-height:46px}
+.licensing details{align-self:center;max-width:390px}
+.licensing summary{margin:0}
 @media(max-width:980px){.overview{grid-template-columns:1fr}.overview aside{grid-template-columns:1fr 1fr}.totals div{padding:0 16px}}
 @media(max-width:720px){
  header nav{order:3;width:100%;margin:0}
