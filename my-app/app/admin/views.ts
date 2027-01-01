@@ -8,13 +8,13 @@ export function signIn(error = "") {
   return `<main class="login">
     <section class="panel">
       <div class="fields">${brand}
-        <h1>Admin sign in</h1>
-        <p>Use your administrator account to open the TripleCAD dashboard.</p>
-        <form method="post" action="/admin">
+        <h1>Log in</h1>
+        <p>Enter your TripleCAD email and password.</p>
+        <form method="post" action="/login">
           <label>Email address<input type="email" name="email" autocomplete="username" maxlength="254" required></label>
           <label>Password<input type="password" name="password" autocomplete="current-password" maxlength="128" required></label>
           ${error ? `<p role="alert">${error}</p>` : ""}
-          <button>Sign in <span aria-hidden="true">→</span></button>
+          <button>Log in <span aria-hidden="true">→</span></button>
         </form>
         <a class="back" href="/">← Back to TripleCAD</a>
       </div>
@@ -57,10 +57,10 @@ export function dashboard(user: { email: string; issued: number }, params: URLSe
     </main>`;
 }
 
-export function page(content: string) {
+export function page(content: string, title = "Log in") {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Admin · TripleCAD</title><link rel="icon" href="/triplecad/img/icon.svg">
+<title>${title} · TripleCAD</title><link rel="icon" href="/triplecad/img/icon.svg">
 <style>
 *{box-sizing:border-box;margin:0;min-width:0}
 :root{--ink:#0c1b26;--soft:#516370;--deep:#096853;--line:#dbe5ea}

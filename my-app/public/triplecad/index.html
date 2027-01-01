@@ -44,6 +44,15 @@ nav div{pointer-events:auto;width:min(1000px,100% - 32px);margin-inline:auto;dis
 nav a:not(.logo,.btn){padding:12px 14px;border-radius:99px;text-decoration:none;font-weight:500;font-size:15px}
 nav a:not(.logo,.btn):hover{background:rgb(12 27 38/.07)}
 nav .btn{min-height:44px;font-size:15px;padding-inline:18px}
+nav .login{box-shadow:inset 0 0 0 1px #bacbd6;white-space:nowrap}
+@media(max-width:840px){nav a:not(.logo,.btn,.login){display:none}}
+@media(max-width:440px){
+ nav div{gap:4px;padding:6px 6px 6px 10px;width:calc(100% - 16px)}
+ nav .logo{gap:5px;font-size:17px}
+ nav .logo img{width:27px;height:27px}
+ nav .btn,nav a.login:not(.logo,.btn){font-size:13px;padding:0 10px;display:inline-flex;align-items:center;min-height:40px}
+}
+@media(max-width:355px){nav .logo img{display:none}}
 
 .hero{position:relative;color:#fff;text-align:center;overflow:hidden;isolation:isolate}
 .hero::before,.hero::after{content:"";position:absolute;inset:0;z-index:-3;background:linear-gradient(#28588b,#3f72a7 34%,#7fa2c6 56%,#89a8c8)}
@@ -158,7 +167,6 @@ footer p{max-width:62ch}
  .ask article:last-child{grid-column:1/-1}
 }
 @media(max-width:640px){
- nav a:not(.logo,.btn){display:none}
  .view{aspect-ratio:auto;height:max(430px,54vh);margin-top:-70px}
  .view img{object-position:37% 100%}
  .end .view{height:max(430px,54vh)}
@@ -176,6 +184,7 @@ footer p{max-width:62ch}
 <nav aria-label="Main"><div>
  <a class="logo" href="#top"><img src="img/icon.svg" alt="" width="34" height="34">TripleCAD</a>
  <a href="#plan">Plans</a><a href="#program">Program</a><a href="#ask">Changes</a><a href="#features">Features</a>
+ <a class="login" href="https://triplecad.sanjaybuilds.com/login">Log in</a>
  <a class="btn" href="https://www.sanjaybuilds.com">Get early access</a>
 </div></nav>
 
@@ -253,7 +262,7 @@ footer p{max-width:62ch}
 </div><div class="view"><img class="on" src="img/evening.webp" srcset="img/evening-s.webp 1100w,img/evening.webp 2200w" sizes="max(100vw,900px)" loading="lazy" alt="The same house in the evening with its lights on"></div></section>
 </main>
 
-<footer><div class="in"><p>TripleCAD draws design concepts. Structure, setbacks and local building rules still need to be checked by a qualified engineer.</p><p>By Sanjay Kumar. All house pictures were made with the program.</p><a href="https://triplecad.sanjaybuilds.com/admin">Admin sign in</a></div></footer>
+<footer><div class="in"><p>TripleCAD draws design concepts. Structure, setbacks and local building rules still need to be checked by a qualified engineer.</p><p>By Sanjay Kumar. All house pictures were made with the program.</p></div></footer>
 
 <script>
 {
