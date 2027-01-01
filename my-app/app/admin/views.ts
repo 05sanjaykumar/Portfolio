@@ -1,4 +1,5 @@
 import { lifetime } from "./session";
+import { overview } from "./demo";
 
 const finishes = ["Wood and stone", "Terracotta", "White", "Olive", "Grey"];
 const escape = (value: string) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
@@ -9,9 +10,9 @@ export function signIn(error = "") {
     <section class="panel">
       <div class="fields">${brand}
         <h1>Log in</h1>
-        <p>Enter your TripleCAD email and password.</p>
+        <p>Enter your TripleCAD username and password.</p>
         <form method="post" action="/login">
-          <label>Email address<input type="email" name="email" autocomplete="username" maxlength="254" required></label>
+          <label>Username<input type="text" name="email" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="254" required></label>
           <label>Password<input type="password" name="password" autocomplete="current-password" maxlength="128" required></label>
           ${error ? `<p role="alert">${error}</p>` : ""}
           <button>Log in <span aria-hidden="true">→</span></button>
@@ -34,8 +35,14 @@ export function dashboard(user: { email: string; issued: number }, params: URLSe
     timeZone: "Asia/Kolkata", hour: "numeric", minute: "2-digit" });
   const choice = (name: string, time: string, label: string) =>
     `<a href="/admin?finish=${encodeURIComponent(name)}&amp;light=${time}" ${name === selected && time === light ? 'aria-current="true"' : ""}>${label}</a>`;
-  return `<header>${brand}<form method="post" action="/admin"><button name="action" value="logout">Sign out</button></form></header>
-    <main class="dash"><div class="heading"><div><small>ADMINISTRATION</small><h1>Site overview</h1></div>
+  const website = params.get("tab") === "website" || params.has("finish") || params.has("light");
+  return `<header>${brand}
+    <nav aria-label="Administration">
+      <a href="/admin" ${website ? "" : 'aria-current="page"'}>Dashboard</a>
+      <a href="/admin?tab=website" ${website ? 'aria-current="page"' : ""}>Website</a>
+    </nav>
+    <form method="post" action="/admin"><button name="action" value="logout">Sign out</button></form></header>
+    <main class="dash">${website ? `<div class="heading"><div><small>ADMINISTRATION</small><h1>Site overview</h1></div>
       <a class="visit" href="/">View website ↗</a></div>
       <div class="grid">
         <section class="panel preview"><div class="bar"><h2>Exterior preview</h2>
@@ -48,12 +55,12 @@ export function dashboard(user: { email: string; issued: number }, params: URLSe
             <p>${revision ? "Deployment · " + escape(revision) : "Local preview"}</p>
             ${[["plan","Floor plans"],["program","Desktop app"],["ask","Design changes"],["features","Features"]].map(([id,title])=>`<a href="/#${id}">${title} <span>↗</span></a>`).join("")}
           </section>
-          <section class="panel info"><h2>Administrator</h2><p>${escape(user.email)}</p><p>Signed in until ${expires} IST</p>
+        </aside>
+      </div>` : overview(params)}
+      <section class="panel info account"><div><h2>Administrator</h2><p>${escape(user.email)} · Signed in until ${expires} IST</p></div>
           <details><summary>Reset password</summary><p>From a private terminal in the Portfolio project's my-app folder, run</p>
           <code>node scripts/rotate-admin.mjs ${escape(user.email)}</code>
           <p>Save the generated password privately. Deploy only the updated app/admin/admin-key.json to activate it and invalidate previous sessions.</p></details></section>
-        </aside>
-      </div>
     </main>`;
 }
 
@@ -107,5 +114,66 @@ nav{display:flex;gap:7px;flex-wrap:wrap}
 nav a{font-size:14px;font-weight:600;border-radius:20px;background:#eef3f6;padding:8px 14px}
 nav a[aria-current]{color:white;background:var(--deep)}
 @media(max-width:850px){.grid,.login .panel{grid-template-columns:1fr}.cover{display:none}.login .panel{max-width:470px}.login{padding:14px}.dash{padding:26px 0}.options,.bar{padding:18px}}
+header nav{margin-right:auto;margin-left:24px}
+header nav a{background:none;color:var(--soft)}
+header nav a[aria-current]{background:#dcf6ec;color:var(--deep)}
+.dash{padding-top:34px}
+.heading{justify-content:start;gap:16px}
+.visit{margin-left:auto}
+.sample{color:#835313;background:#fff3d5;border:1px solid #f1dbac;border-radius:30px;font-size:13px;font-weight:650;padding:5px 12px}
+.explain{font-size:15px}
+.totals{display:grid;grid-template-columns:repeat(4,1fr);padding:22px 0;margin-top:24px}
+.totals div{padding:0 28px;border-left:1px solid var(--line)}
+.totals div:first-child{border:none}
+dt{display:flex;align-items:center;gap:8px;color:var(--soft);font-weight:500;font-size:15px}
+dt svg{color:var(--deep)}
+dd{font-weight:650;font-size:34px;letter-spacing:-.045em;line-height:1.15;margin-top:8px}
+.overview{margin-top:22px;grid-template-columns:2.15fr 1fr}
+.customers nav a{padding:6px 12px}
+.customers nav span{margin-left:3px;opacity:.85}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+td,th{padding:13px 12px;text-align:left;border-top:1px solid #e8edf0}
+thead th{padding-block:10px;color:var(--soft);font-weight:500;font-size:13px;background:#f6f9fa}
+td:nth-child(n+3),th:nth-child(n+3){text-align:right}
+th:first-child{padding-left:24px}
+td:last-child,th:last-child{padding-right:24px}
+.studio{display:flex;gap:12px;align-items:center;font-weight:600}
+.studio span{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+.studio b{width:36px;height:36px;line-height:36px;text-align:center;border-radius:12px;color:#126253;background:#def5ee;font-weight:600}
+tr:nth-child(3n+2) b{color:#335f91;background:#e2effd}
+tr:nth-child(3n) b{color:#72542c;background:#fff1dc}
+.status{border-radius:16px;font-weight:600;font-size:13px;padding:4px 10px}
+.Active{--fill:#13856b;background:#dcf6ec;color:#08614b}
+.Trial{--fill:#588bd0;background:#e8f1ff;color:#2f5890}
+.Expired{--fill:#b5c1ca;background:#eef1f3;color:#536573}
+.usage{padding:24px;background:linear-gradient(130deg,#183845,#0b1d29);color:white}
+.usage p{color:#c2d3da;font-size:14px;margin:4px 0 24px}
+.chart{display:flex;justify-content:space-between;font-size:12px;text-align:center}
+.chart div{display:flex;flex-direction:column;justify-content:end;align-items:center;width:12%}
+.chart i{display:block;background:#4a8789;width:80%;max-width:30px;border-radius:6px 6px 2px 2px;margin:6px 0 8px}
+.chart i.peak{background:#75ebcd}
+.chart span{color:#c2d3da}
+.distribution{display:flex;gap:3px;overflow:hidden;border-radius:10px;height:10px;margin:24px 0}
+.breakdown i{background:var(--fill);display:block}
+.breakdown a i{width:10px;height:10px;border-radius:50%}
+.breakdown a strong{margin-left:auto}
+.account{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;overflow-wrap:anywhere}
+.account summary,.account p{margin:0}
+.account details[open]{width:100%;line-height:2}
+@media(max-width:980px){.overview{grid-template-columns:1fr}.overview aside{grid-template-columns:1fr 1fr}.totals div{padding:0 16px}}
+@media(max-width:720px){
+ header nav{order:3;width:100%;margin:0}
+ .totals{grid-template-columns:1fr 1fr;row-gap:22px}
+ .totals div:nth-child(3){border:none}
+ dt{font-size:13px}dd{font-size:28px}
+ .customers nav{gap:4px}.customers nav a{font-size:13px;padding:6px 8px}
+ .overview aside{grid-template-columns:1fr}
+ table{font-size:13px}th,td{padding:10px 4px}th:first-child{padding-left:14px}
+ td:last-child,th:last-child{padding-right:14px}
+ .studio b{display:none}
+ .status{padding:3px 6px;font-size:12px}
+ thead th{font-size:12px}
+}
+@media(max-width:460px){.totals svg{display:none}td:nth-child(3),th:nth-child(3){display:none}.heading{gap:9px}}
 </style></head><body>${content}</body></html>`;
 }

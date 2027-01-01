@@ -73,7 +73,7 @@ export async function submit(req: NextRequest) {
     return response(page(signIn("Too many attempts. Please wait one minute.")), 429);
   }
   const token = logout ? undefined : login(data.get("email") || "", data.get("password") || "");
-  if (!logout && !token) return response(page(signIn("Incorrect email or password.")), 401);
+  if (!logout && !token) return response(page(signIn("Incorrect username or password.")), 401);
   const res = redirect(logout ? "/login" : "/admin");
   res.cookies.set(ctx.cookie, token || "", {
     httpOnly: true, secure: ctx.secure, path: "/", sameSite: "strict", maxAge: token ? lifetime : 0,
